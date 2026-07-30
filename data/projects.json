@@ -1,0 +1,36 @@
+[
+  {
+    "id": 1,
+    "title": "Python-AI-",
+    "subtitle": "Personal Repo",
+    "emoji": "🌸",
+    "description": "Day 1-5 → Python 基础（01-87） ← 快速过，你有C基础 Day 6-12 → AI应用（88-119） ← 核心！慢慢看，跟着敲 Day…",
+    "tags": [],
+    "link": "https://github.com/yuhuang6009/Python-AI-",
+    "color": "amber"
+  },
+  {
+    "id": 2,
+    "title": "fastapi-demo",
+    "subtitle": "Python Project",
+    "emoji": "🐍",
+    "description": "FastAPI 学习与实战项目 - 基础路由、请求参数、后续扩展",
+    "tags": [
+      "Python"
+    ],
+    "link": "https://github.com/yuhuang6009/fastapi-demo",
+    "color": "pink"
+  },
+  {
+    "id": 3,
+    "title": "my-first-repo",
+    "subtitle": "Python Project",
+    "emoji": "🐍",
+    "description": "我的第一个GitHub仓库/2026暑假项目练习",
+    "tags": [
+      "Python"
+    ],
+    "link": "https://github.com/yuhuang6009/my-first-repo",
+    "color": "cream"
+  }
+]
