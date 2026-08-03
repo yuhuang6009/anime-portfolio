@@ -123,4 +123,8 @@ A: 字体走 fonts.loli.net 国内镜像；如果还是慢，系统会自动回�
 ---
 
 © 2026 冬だが暖かい · made with ♥ and FastAPI
+
+## 🖼️ 预览
+
 <img width="2866" height="1550" alt="homepage" src="https://github.com/user-attachments/assets/c8603f6e-207b-4aac-8c8a-c8229eacbc6d" />
+> 更多截图请查看 [`screenshots/`](screenshots/) 文件夹。
