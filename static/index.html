@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-site="portfolio">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.loli.net">
   <link href="https://fonts.loli.net/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/portfolio.css">
 </head>
 <body>
-  <!-- 顶部导航（三个页面结构相同，仅 active 不同） -->
   <header class="site-header">
     <a class="logo" href="/">冬だが暖かい<span class="logo-star">✦</span></a>
     <nav class="nav">
@@ -37,7 +37,7 @@
 
     <div class="hero-art">
       <div class="art-frame">
-        <!-- 把你的通义万相插画命名为 character.png 放进 static/assets/ 即可自动替换 -->
+        <!-- 通义万相插画：static/assets/character.png，失败时回退 svg -->
         <img src="/static/assets/character.png" alt="看板娘插画"
              onerror="this.onerror=null;this.src='/static/assets/character.svg'">
       </div>
@@ -49,6 +49,6 @@
     © 2026 冬だが暖かい · made with ♥ and FastAPI
   </footer>
 
-  <script src="/static/js/main.js"></script>
+  <script src="/static/js/portfolio/main.js"></script>
 </body>
 </html>

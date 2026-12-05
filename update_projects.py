@@ -85,10 +85,10 @@ def fetch_repos(client: httpx.Client) -> list[dict]:
     resp = client.get(REPOS_URL, params={"per_page": 100, "sort": "updated"})
 
     if resp.status_code == 404:
-        sys.exit(f"❌ 找不到 GitHub 用户「{GITHUB_USER}」，检查用户名拼写")
+        sys.exit(f"错误：找不到 GitHub 用户「{GITHUB_USER}」，检查用户名拼写")
     if resp.status_code == 403 and resp.headers.get("X-RateLimit-Remaining") == "0":
         reset = resp.headers.get("X-RateLimit-Reset", "?")
-        sys.exit(f"❌ GitHub API 限额用完了（每小时 60 次），重置时间戳：{reset}\n"
+        sys.exit(f"错误：GitHub API 限额用完了（每小时 60 次），重置时间戳：{reset}\n"
                  f"   提示：在 .env 里加 GITHUB_TOKEN 可以把限额提到 5000 次/小时")
     resp.raise_for_status()
     return resp.json()
@@ -134,11 +134,11 @@ def repo_to_card(repo: dict, index: int, languages: list[str]) -> dict:
 # ---------- 主流程 ----------
 
 def main():
-    print(f"🌸 开始从 GitHub 同步 @{GITHUB_USER} 的项目…\n")
+    print(f"开始从 GitHub 同步 @{GITHUB_USER} 的项目…\n")
 
     with httpx.Client(headers=make_headers(), timeout=30) as client:
         repos = fetch_repos(client)
-        print(f"📦 共找到 {len(repos)} 个公开仓库")
+        print(f"共找到 {len(repos)} 个公开仓库")
 
         cards = []
         skipped = {"fork": 0, "no_desc": 0}
@@ -157,27 +157,27 @@ def main():
                 languages = [repo["language"]]
 
             cards.append(repo_to_card(repo, len(cards), languages))
-            print(f"   ✦ {repo['name']} → 标签: {languages or ['（无）']}")
+            print(f"   - {repo['name']} -> 标签: {languages or ['（无）']}")
 
-    print(f"\n⏭️  跳过：{skipped['fork']} 个 fork，{skipped['no_desc']} 个无描述")
+    print(f"\n跳过：{skipped['fork']} 个 fork，{skipped['no_desc']} 个无描述")
 
     if not cards:
-        sys.exit("😢 没有可同步的仓库（都需要有 description 哦），projects.json 未改动")
+        sys.exit("没有可同步的仓库（都需要有 description 哦），projects.json 未改动")
 
     # 备份旧文件再写入
     if OUTPUT_FILE.exists():
         shutil.copy(OUTPUT_FILE, BACKUP_FILE)
-        print(f"💾 旧数据已备份到 {BACKUP_FILE.name}")
+        print(f"旧数据已备份到 {BACKUP_FILE.name}")
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(cards, f, ensure_ascii=False, indent=2)
 
-    print(f"\n✅ 已写入 {len(cards)} 个项目到 data/projects.json")
-    print("🔄 打开 http://127.0.0.1:8000/projects 按 F5 刷新即可看到！")
+    print(f"\n已写入 {len(cards)} 个项目到 data/projects.json")
+    print("打开 http://127.0.0.1:8000/projects 按 F5 刷新即可看到！")
 
 
 if __name__ == "__main__":
     try:
         main()
     except httpx.RequestError as e:
-        sys.exit(f"❌ 网络连接失败：{e}\n   检查一下网络/代理后再试")
+        sys.exit(f"错误：网络连接失败：{e}\n   检查一下网络/代理后再试")
